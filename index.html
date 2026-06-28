@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#1F3864">
+<title>FFL Overrides</title>
+<style>
+  :root{
+    --navy:#16244a; --navy2:#1F3864; --blue:#2E5496; --gold:#C9A227;
+    --gold-soft:#F4E3A1; --ink:#1c2333; --muted:#6b7488; --line:#e6e9f0;
+    --ok:#1b8a5a; --bg:#eef1f7; --card:#ffffff; --danger:#c0392b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.45;
+    padding-bottom:40px;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:0 14px}
+  header{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 100%);
+    color:#fff; padding:20px 14px 18px; text-align:center;
+    border-bottom-left-radius:22px;border-bottom-right-radius:22px;
+    box-shadow:0 6px 18px rgba(22,36,74,.25);
+  }
+  header h1{margin:0;font-size:22px;letter-spacing:.3px;font-weight:800}
+  header p{margin:6px 0 0;font-size:13px;opacity:.85;font-weight:500}
+  .langs{display:flex;gap:8px;justify-content:center;margin-top:14px}
+  .lang{
+    border:none;background:rgba(255,255,255,.15);color:#fff;
+    padding:9px 14px;border-radius:999px;font-size:14px;font-weight:700;
+    cursor:pointer;transition:.15s;backdrop-filter:blur(4px);
+  }
+  .lang.active{background:var(--gold);color:var(--navy)}
+  .card{
+    background:var(--card);border-radius:18px;padding:18px 16px;margin-top:16px;
+    box-shadow:0 3px 14px rgba(28,35,51,.07);
+  }
+  .card h2{margin:0 0 4px;font-size:17px;color:var(--navy2)}
+  .card .hint{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+  label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:14px 0 6px}
+  .field{position:relative}
+  input[type=number],select{
+    width:100%;font-size:19px;font-weight:700;color:var(--navy2);
+    padding:14px 14px;border:2px solid var(--line);border-radius:13px;
+    background:#fbfcfe;appearance:none;-webkit-appearance:none;
+  }
+  input[type=number]:focus,select:focus{outline:none;border-color:var(--blue);background:#fff}
+  .field.money::before{
+    content:"$";position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    font-size:19px;font-weight:800;color:var(--muted);pointer-events:none;
+  }
+  .field.money input{padding-left:30px}
+  select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232E5496' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+  .result{
+    margin-top:18px;background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 100%);
+    color:#fff;border-radius:16px;padding:18px;text-align:center;
+  }
+  .result .rlabel{font-size:13px;opacity:.85;font-weight:600}
+  .result .rvalue{font-size:40px;font-weight:800;margin:4px 0 2px;color:var(--gold-soft)}
+  .result .rsub{font-size:12px;opacity:.8}
+  .mini{display:flex;gap:10px;margin-top:14px}
+  .mini .box{flex:1;background:#f6f8fc;border:1px solid var(--line);border-radius:13px;padding:11px 10px;text-align:center}
+  .mini .box .v{font-size:18px;font-weight:800;color:var(--navy2)}
+  .mini .box .k{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.25}
+  .warn{display:none;margin-top:12px;background:#fdecea;color:var(--danger);
+    border:1px solid #f5c6c0;border-radius:11px;padding:10px 12px;font-size:13px;font-weight:600;text-align:center}
+  .warn.show{display:block}
+  table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  th{background:var(--blue);color:#fff;font-weight:700;padding:9px 6px;font-size:12px}
+  th:first-child{border-top-left-radius:10px}th:last-child{border-top-right-radius:10px}
+  td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center}
+  td.gain{text-align:right;font-weight:700;color:var(--navy2);font-variant-numeric:tabular-nums}
+  tr.seller td{background:var(--gold-soft);font-weight:800}
+  tr.top td{background:#e7f4ec;font-weight:700}
+  tr:nth-child(even):not(.seller):not(.top) td{background:#fafbfe}
+  tfoot td{background:var(--navy2);color:#fff;font-weight:800;font-size:14px}
+  tfoot td:first-child{border-bottom-left-radius:10px}tfoot td:last-child{border-bottom-right-radius:10px}
+  .how p{margin:8px 0;font-size:13.5px;color:#384155}
+  .how b{color:var(--navy2)}
+  .how .formula{background:#f6f8fc;border:1px dashed #c3ccde;border-radius:10px;
+    padding:10px;text-align:center;font-weight:800;color:var(--navy2);margin:10px 0;font-size:14px}
+  details summary{font-weight:800;color:var(--navy2);cursor:pointer;font-size:16px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:" ▾";color:var(--blue)}
+  details[open] summary::after{content:" ▴"}
+  footer{text-align:center;color:var(--muted);font-size:11px;margin-top:20px;padding:0 14px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="t-title">FFL Overrides</h1>
+  <p id="t-sub">Cálculo de comissões e overrides</p>
+  <div class="langs">
+    <button class="lang" data-lang="en">🇺🇸 EN</button>
+    <button class="lang" data-lang="es">🇪🇸 ES</button>
+    <button class="lang active" data-lang="pt">🇧🇷 PT</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- CALCULADORA DE LÍDER -->
+  <section class="card">
+    <h2 id="t-calcTitle">Calculadora de Override por Líder</h2>
+    <p class="hint" id="t-calcHint">Quanto um líder ganha quando absorve todo o spread acima do agente que vendeu.</p>
+
+    <label id="t-premium">Prêmio mensal</label>
+    <div class="field money"><input type="number" id="premium" value="100" min="0" step="10" inputmode="decimal"></div>
+
+    <label id="t-issuer">Rank do agente emissor (quem vende)</label>
+    <div class="field"><select id="issuer"></select></div>
+
+    <label id="t-leader">Rank do líder</label>
+    <div class="field"><select id="leader"></select></div>
+
+    <div class="warn" id="warn"></div>
+
+    <div class="result">
+      <div class="rlabel" id="t-resLabel">Override do líder (soma dos spreads)</div>
+      <div class="rvalue" id="resOverride">$0</div>
+      <div class="rsub" id="resSub"></div>
+    </div>
+
+    <div class="mini">
+      <div class="box"><div class="v" id="resDirect">$0</div><div class="k" id="t-direct">Comissão direta do emissor</div></div>
+      <div class="box"><div class="v" id="resSpread">0%</div><div class="k" id="t-spread">Spread total absorvido</div></div>
+      <div class="box"><div class="v" id="resSteps">0</div><div class="k" id="t-steps">Degraus de 5%</div></div>
+    </div>
+  </section>
+
+  <!-- TABELA 5 EM 5 -->
+  <section class="card">
+    <h2 id="t-tableTitle">Estrutura completa — 5% em 5%</h2>
+    <p class="hint" id="t-tableHint">Usa o mesmo prêmio acima. Override de cada upline, do vendedor ao topo.</p>
+    <table>
+      <thead><tr>
+        <th id="t-thPos">Posição</th><th id="t-thRank">Rank</th>
+        <th id="t-thSpread">Spread</th><th id="t-thGain">Ganho</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+      <tfoot><tr><td colspan="3" id="t-total">TOTAL pago pela carrier</td><td class="gain" id="totalVal">$0</td></tr></tfoot>
+    </table>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="card how">
+    <details>
+      <summary id="t-howTitle">Como funciona</summary>
+      <div id="howBody"></div>
+    </details>
+  </section>
+
+  <footer id="t-footer">Ferramenta de demonstração · valores em USD</footer>
+</div>
+
+<script>
+const ADVANCE = 9, STEP = 0.05, RMIN = 0.70, RMAX = 1.45;
+const ranks = [];
+for(let r=RMIN; r<=RMAX+1e-9; r+=STEP) ranks.push(Math.round(r*100)/100);
+
+const I18N = {
+  en:{
+    title:"FFL Overrides", sub:"Commission & override calculator",
+    calcTitle:"Override Calculator by Leader",
+    calcHint:"How much a leader earns when absorbing the full spread above the writing agent.",
+    premium:"Monthly premium", issuer:"Issuing agent's rank (who sells)", leader:"Leader's rank",
+    resLabel:"Leader's override (sum of spreads)",
+    direct:"Issuer's direct commission", spread:"Total spread absorbed", steps:"5% steps",
+    warn:"The leader's rank must be HIGHER than the issuer's.",
+    tableTitle:"Full structure — 5% by 5%",
+    tableHint:"Uses the same premium above. Each upline's override, from seller to top.",
+    thPos:"Position", thRank:"Rank", thSpread:"Spread", thGain:"Earning",
+    total:"TOTAL paid by the carrier",
+    seller:"Seller", upline:"Upline", top:"top", subSteps:s=>s+" steps absorbed",
+    howTitle:"How it works",
+    how:[
+      ["Base = monthly premium × 9.","The 9 is the carrier's 9-month advance."],
+      ["Seller (writing agent):","Direct commission = Base × Rank."],
+      ["Upline (override):","Override = Base × Rank × Spread."],
+      ["Spread:","point difference between the upline and the rank right below."],
+      ["Gap rule:","if nobody fills the middle, the leader absorbs every spread in the interval."]
+    ],
+    fBase:"Base = Premium × 9", fSeller:"Seller = Base × Rank", fOver:"Override = Base × Rank × Spread",
+    footer:"Demo tool · values in USD"
+  },
+  es:{
+    title:"FFL Overrides", sub:"Calculadora de comisiones y overrides",
+    calcTitle:"Calculadora de Override por Líder",
+    calcHint:"Cuánto gana un líder cuando absorbe todo el spread por encima del agente que vende.",
+    premium:"Prima mensual", issuer:"Rango del agente emisor (quien vende)", leader:"Rango del líder",
+    resLabel:"Override del líder (suma de spreads)",
+    direct:"Comisión directa del emisor", spread:"Spread total absorbido", steps:"Escalones 5%",
+    warn:"El rango del líder debe ser MAYOR que el del emisor.",
+    tableTitle:"Estructura completa — 5% en 5%",
+    tableHint:"Usa la misma prima de arriba. Override de cada upline, del vendedor al tope.",
+    thPos:"Posición", thRank:"Rango", thSpread:"Spread", thGain:"Ganancia",
+    total:"TOTAL pagado por la carrier",
+    seller:"Vendedor", upline:"Upline", top:"tope", subSteps:s=>s+" escalones absorbidos",
+    howTitle:"Cómo funciona",
+    how:[
+      ["Base = prima mensual × 9.","El 9 es el adelanto de 9 meses de la carrier."],
+      ["Vendedor (agente emisor):","Comisión directa = Base × Rango."],
+      ["Upline (override):","Override = Base × Rango × Spread."],
+      ["Spread:","diferencia de puntos entre el upline y el rango inmediato inferior."],
+      ["Regla del gap:","si nadie llena el medio, el líder absorbe todos los spreads del intervalo."]
+    ],
+    fBase:"Base = Prima × 9", fSeller:"Vendedor = Base × Rango", fOver:"Override = Base × Rango × Spread",
+    footer:"Herramienta demo · valores en USD"
+  },
+  pt:{
+    title:"FFL Overrides", sub:"Cálculo de comissões e overrides",
+    calcTitle:"Calculadora de Override por Líder",
+    calcHint:"Quanto um líder ganha quando absorve todo o spread acima do agente que vendeu.",
+    premium:"Prêmio mensal", issuer:"Rank do agente emissor (quem vende)", leader:"Rank do líder",
+    resLabel:"Override do líder (soma dos spreads)",
+    direct:"Comissão direta do emissor", spread:"Spread total absorvido", steps:"Degraus de 5%",
+    warn:"O rank do líder deve ser MAIOR que o do emissor.",
+    tableTitle:"Estrutura completa — 5% em 5%",
+    tableHint:"Usa o mesmo prêmio acima. Override de cada upline, do vendedor ao topo.",
+    thPos:"Posição", thRank:"Rank", thSpread:"Spread", thGain:"Ganho",
+    total:"TOTAL pago pela carrier",
+    seller:"Vendedor", upline:"Upline", top:"topo", subSteps:s=>s+" degraus absorvidos",
+    howTitle:"Como funciona",
+    how:[
+      ["Base = prêmio mensal × 9.","O 9 é o advance de 9 meses da carrier."],
+      ["Vendedor (agente emissor):","Comissão direta = Base × Rank."],
+      ["Upline (override):","Override = Base × Rank × Spread."],
+      ["Spread:","diferença de pontos entre o upline e o rank logo abaixo."],
+      ["Regra do gap:","se ninguém preenche o meio, o líder absorve todos os spreads do intervalo."]
+    ],
+    fBase:"Base = Prêmio × 9", fSeller:"Vendedor = Base × Rank", fOver:"Override = Base × Rank × Spread",
+    footer:"Ferramenta de demonstração · valores em USD"
+  }
+};
+
+let lang = "pt";
+const $ = id => document.getElementById(id);
+const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2});
+const pct = r => Math.round(r*100)+"%";
+
+function fillSelects(){
+  const opt = r => `<option value="${r}">${pct(r)}</option>`;
+  $("issuer").innerHTML = ranks.map(opt).join("");
+  $("leader").innerHTML = ranks.map(opt).join("");
+  $("issuer").value = "0.7";
+  $("leader").value = "1";
+}
+
+function applyLang(){
+  const d = I18N[lang];
+  document.documentElement.lang = lang;
+  $("t-title").textContent=d.title; $("t-sub").textContent=d.sub;
+  $("t-calcTitle").textContent=d.calcTitle; $("t-calcHint").textContent=d.calcHint;
+  $("t-premium").textContent=d.premium; $("t-issuer").textContent=d.issuer; $("t-leader").textContent=d.leader;
+  $("t-resLabel").textContent=d.resLabel;
+  $("t-direct").textContent=d.direct; $("t-spread").textContent=d.spread; $("t-steps").textContent=d.steps;
+  $("t-tableTitle").textContent=d.tableTitle; $("t-tableHint").textContent=d.tableHint;
+  $("t-thPos").textContent=d.thPos; $("t-thRank").textContent=d.thRank;
+  $("t-thSpread").textContent=d.thSpread; $("t-thGain").textContent=d.thGain;
+  $("t-total").textContent=d.total; $("t-howTitle").textContent=d.howTitle; $("t-footer").textContent=d.footer;
+  $("howBody").innerHTML =
+    `<div class="formula">${d.fBase}</div>` +
+    d.how.map(h=>`<p><b>${h[0]}</b> ${h[1]}</p>`).join("") +
+    `<div class="formula">${d.fOver}</div>`;
+  document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+  calc();
+}
+
+function calc(){
+  const d = I18N[lang];
+  const premium = parseFloat($("premium").value)||0;
+  const base = premium*ADVANCE;
+  const issuer = parseFloat($("issuer").value);
+  const leader = parseFloat($("leader").value);
+
+  // calculadora de lider: soma dos spreads (emissor, lider]
+  let override=0, steps=0;
+  ranks.forEach(r=>{ if(r>issuer+1e-9 && r<=leader+1e-9){ override+=base*r*STEP; steps++; } });
+  const direct = base*issuer;
+  const totalSpread = Math.max(0, leader-issuer);
+
+  const invalid = leader<=issuer;
+  $("warn").classList.toggle("show", invalid);
+  $("warn").textContent = d.warn;
+
+  $("resOverride").textContent = invalid ? "—" : usd.format(override);
+  $("resSub").textContent = invalid ? "" : d.subSteps(steps);
+  $("resDirect").textContent = usd.format(direct);
+  $("resSpread").textContent = pct(totalSpread);
+  $("resSteps").textContent = invalid ? "—" : steps;
+
+  // tabela 5 em 5
+  let rows="", total=0;
+  ranks.forEach((r,i)=>{
+    let gain, cls="", pos, sp;
+    if(i===0){ gain=base*r; pos=d.seller; sp="—"; cls="seller"; }
+    else{
+      gain=base*r*STEP;
+      pos=d.upline+" "+i+(i===ranks.length-1?" ("+d.top+")":"");
+      sp=pct(STEP);
+      if(i===ranks.length-1) cls="top";
+    }
+    total+=gain;
+    rows+=`<tr class="${cls}"><td>${pos}</td><td>${pct(r)}</td><td>${sp}</td><td class="gain">${usd.format(gain)}</td></tr>`;
+  });
+  $("tbody").innerHTML=rows;
+  $("totalVal").textContent=usd.format(total);
+}
+
+document.querySelectorAll(".lang").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;applyLang();}));
+["premium","issuer","leader"].forEach(id=>$(id).addEventListener("input",calc));
+fillSelects();
+applyLang();
+</script>
+</body>
+</html>
